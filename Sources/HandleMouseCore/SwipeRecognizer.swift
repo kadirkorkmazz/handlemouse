@@ -2,7 +2,8 @@
 public struct SwipeRecognizer {
     public enum Direction: Equatable { case left, right, up, down }
 
-    private let threshold: Int64
+    /// Change only between presses.
+    public var threshold: Int64
     private var x: Int64 = 0
     private var y: Int64 = 0
     private var fired = false

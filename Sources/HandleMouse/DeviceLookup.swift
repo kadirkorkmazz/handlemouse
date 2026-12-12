@@ -7,15 +7,28 @@ import IOKit.hidsystem
 final class DeviceLookup {
     private var names: [UInt64: String] = [:]
     private var lastReload: TimeInterval = 0
+    private var retryTimes: [UInt64: TimeInterval] = [:]
 
     init() { reload() }
 
-    func isMXMaster(_ event: CGEvent) -> Bool {
+    enum Origin { case mxMaster, otherDevice, unknown }
+
+    /// `.unknown` means the event carries no device information, as when an app posted it, or that
+    /// macOS does not list the device (yet), as right after a reconnect.
+    func origin(of event: CGEvent) -> Origin {
         guard let hidEvent = PrivateAPI.copyHIDEvent?(event)?.takeRetainedValue(),
-              let id = PrivateAPI.getSenderID?(hidEvent), id != 0 else { return false }
-        if names[id] == nil, ProcessInfo.processInfo.systemUptime - lastReload > 1 { reload() }
-        return names[id]?.contains("MX Master") ?? false
+              let id = PrivateAPI.getSenderID?(hidEvent), id != 0 else { return .unknown }
+        let now = ProcessInfo.processInfo.systemUptime
+        if names[id] == nil, now >= retryTimes[id] ?? lastReload + 1 {
+            reload()
+            // A device that is still missing at the second try must not cost a reload every second.
+            if names[id] == nil { retryTimes[id] = now + (retryTimes[id] == nil ? 1 : 10) }
+        }
+        guard let name = names[id] else { return .unknown }
+        return name.contains("MX Master") ? .mxMaster : .otherDevice
     }
+
+    func isMXMaster(_ event: CGEvent) -> Bool { origin(of: event) == .mxMaster }
 
     /// Device ids change on reconnect, so unknown ids trigger a reload (at most once a second).
     /// A client keeps the device list from when it was created, so each reload needs a new one.

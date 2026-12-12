@@ -1,31 +1,42 @@
 import AppKit
+import HandleMouseCore
 import ServiceManagement
 
-enum Settings {
-    static var reverseScroll: Bool {
-        get { UserDefaults.standard.bool(forKey: "reverseScroll") }
-        set { UserDefaults.standard.set(newValue, forKey: "reverseScroll") }
-    }
-}
-
 final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
-    private let engine = MouseEngine()
+    private let store = SettingsStore()
+    private lazy var engine = MouseEngine(settings: store.settings)
+    private let wheelMode = WheelModeSender()
+    private lazy var settingsWindow = NSWindow.settings(store: store)
     private let statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
+    private var strings: Strings { store.strings }
 
     func applicationDidFinishLaunching(_: Notification) {
         statusItem.button?.image = NSImage(systemSymbolName: "computermouse", accessibilityDescription: "HandleMouse")
         let menu = NSMenu()
         menu.delegate = self
         statusItem.menu = menu
+        NSApp.mainMenu = makeMainMenu()
 
         let prompt = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true] as CFDictionary
         AXIsProcessTrustedWithOptions(prompt)
+        wheelMode.onStatus = { [store] in store.wheelModeStatus = $0 }
+        store.onChange = { [engine, wheelMode] in
+            engine.apply($0)
+            if engine.isRunning { wheelMode.apply($0.wheelMode) }
+        }
+        // The menu bar menu is filled each time it opens, and the settings view follows the store.
+        store.onLanguageChange = { [unowned self] in
+            NSApp.mainMenu = makeMainMenu()
+            settingsWindow.title = strings.settingsTitle
+        }
         startWhenPermitted()
     }
 
     private func startWhenPermitted() {
-        if AXIsProcessTrusted(), engine.start(reverseScroll: Settings.reverseScroll) {
+        if AXIsProcessTrusted(), engine.start() {
             logger.info("started")
+            // Not earlier: without the permission, opening the mouse could make macOS ask for another one.
+            wheelMode.apply(store.settings.wheelMode)
             return
         }
         DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [weak self] in self?.startWhenPermitted() }
@@ -34,19 +45,29 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     func menuNeedsUpdate(_ menu: NSMenu) {
         menu.removeAllItems()
         if engine.isRunning {
-            menu.addItem(withTitle: "Çalışıyor", action: nil, keyEquivalent: "")
+            menu.addItem(withTitle: strings.running, action: nil, keyEquivalent: "")
         } else {
-            add("Erişilebilirlik izni gerekli…", #selector(openPermissions), to: menu)
+            add(strings.accessibilityNeeded, #selector(openPermissions), to: menu)
         }
         menu.addItem(.separator())
-        add("Tekerlek yönünü ters çevir", #selector(toggleScroll), to: menu, on: Settings.reverseScroll)
-        add("Oturum açılınca başlat", #selector(toggleLogin), to: menu, on: SMAppService.mainApp.status == .enabled)
+        add(strings.openSettings, #selector(openSettings), to: menu, key: ",")
+        add(strings.openAtLogin, #selector(toggleLogin), to: menu, on: SMAppService.mainApp.status == .enabled)
         menu.addItem(.separator())
-        menu.addItem(withTitle: "Çık", action: #selector(NSApplication.terminate), keyEquivalent: "q")
+        menu.addItem(withTitle: strings.quit, action: #selector(NSApplication.terminate), keyEquivalent: "q")
     }
 
-    private func add(_ title: String, _ action: Selector, to menu: NSMenu, on: Bool = false) {
-        let item = menu.addItem(withTitle: title, action: action, keyEquivalent: "")
+    /// Never visible, because the app has no Dock icon, but it makes ⌘W and ⌘Q work in the settings window.
+    private func makeMainMenu() -> NSMenu {
+        let submenu = NSMenu()
+        submenu.addItem(withTitle: strings.close, action: #selector(NSWindow.performClose), keyEquivalent: "w")
+        submenu.addItem(withTitle: strings.quit, action: #selector(NSApplication.terminate), keyEquivalent: "q")
+        let menu = NSMenu()
+        menu.addItem(withTitle: "", action: nil, keyEquivalent: "").submenu = submenu
+        return menu
+    }
+
+    private func add(_ title: String, _ action: Selector, to menu: NSMenu, key: String = "", on: Bool = false) {
+        let item = menu.addItem(withTitle: title, action: action, keyEquivalent: key)
         item.target = self
         item.state = on ? .on : .off
     }
@@ -56,14 +77,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         NSWorkspace.shared.open(URL(string: pane)!)
     }
 
-    @objc private func toggleScroll() {
-        let linearMouse = NSRunningApplication.runningApplications(withBundleIdentifier: "com.lujjjh.LinearMouse")
-        if !Settings.reverseScroll, !linearMouse.isEmpty {
-            show("Önce LinearMouse'u kapat", "İkisi birden yönü çevirirse tekerlek eski haline döner.")
-            return
-        }
-        Settings.reverseScroll.toggle()
-        engine.setReverseScroll(Settings.reverseScroll)
+    @objc private func openSettings() {
+        NSApp.activate(ignoringOtherApps: true)
+        settingsWindow.makeKeyAndOrderFront(nil)
     }
 
     @objc private func toggleLogin() {
@@ -74,18 +90,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 try SMAppService.mainApp.register()
             }
         } catch {
-            show("Ayar değiştirilemedi", error.localizedDescription)
+            let alert = NSAlert()
+            alert.messageText = strings.changeFailed
+            alert.informativeText = error.localizedDescription
+            alert.addButton(withTitle: strings.ok)
+            NSApp.activate(ignoringOtherApps: true)
+            alert.runModal()
         }
     }
-
-    private func show(_ title: String, _ text: String) {
-        let alert = NSAlert()
-        alert.messageText = title
-        alert.informativeText = text
-        NSApp.activate(ignoringOtherApps: true)
-        alert.runModal()
-    }
 }
+
+// Before the delegate, which loads the settings. Until v1.1 the app had another bundle identifier.
+UserDefaults.standard.importOnce(SettingsStore.keys, fromDomain: "local.handlemouse")
 
 let app = NSApplication.shared
 let delegate = AppDelegate()
