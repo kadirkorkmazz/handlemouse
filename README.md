@@ -77,9 +77,9 @@ that the mouse connected.
 
 Quit HandleMouse, replace the app in the Applications folder, and open it as you did the first time.
 
-You also have to give the Accessibility permission again. The app is not signed with an Apple developer certificate,
-so macOS sees each version as a different app. In the Accessibility list, remove the old HandleMouse with the **−**
-button even if it looks turned on, then open the app again and allow it. Your settings are kept.
+Your settings and the Accessibility permission are kept. If the buttons stop working after an update, remove
+HandleMouse from the Accessibility list with the **−** button even if it looks turned on, then open the app again and
+allow it.
 
 ## Uninstall
 
@@ -106,6 +106,8 @@ swift test
 If `swift test` cannot find XCTest, put `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer` in front of it.
 
 `build.sh` creates `dist/HandleMouse.app` and `dist/HandleMouse.zip`. It does not install anything.
+Your own build is not signed with the certificate of the released app, so macOS asks for the Accessibility permission
+again after each build.
 
 ## License
 

@@ -29,7 +29,8 @@ Mac'ten seçilebilir.
 5. Logi Options+ başparmak tuşunu kendine aldığı için onu kaldır ya da Terminal'de durdur (Mac yeniden başlayınca
    geri gelir): `launchctl bootout gui/$(id -u)/com.logi.cp-dev-mgr`
 
-Güncellemeden sonra Erişilebilirlik listesinden eski HandleMouse'u **−** ile silip izni yeniden vermen gerekir.
+Güncellemede ayarların ve Erişilebilirlik iznin korunur. Tuşlar çalışmazsa HandleMouse'u Erişilebilirlik listesinden
+**−** ile silip izni yeniden ver.
 
 ## Bilmen gerekenler
 

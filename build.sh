@@ -28,12 +28,18 @@ cat > "$app/Contents/Info.plist" <<'P'
   <key>CFBundleExecutable</key><string>HandleMouse</string>
   <key>CFBundleIconFile</key><string>AppIcon</string>
   <key>CFBundlePackageType</key><string>APPL</string>
-  <key>CFBundleShortVersionString</key><string>1.1</string>
-  <key>CFBundleVersion</key><string>2</string>
+  <key>CFBundleShortVersionString</key><string>1.1.1</string>
+  <key>CFBundleVersion</key><string>4</string>
   <key>LSMinimumSystemVersion</key><string>13.0</string>
   <key>LSUIElement</key><true/>
 </dict></plist>
 P
-codesign --force --sign - "$app"
+# A fixed certificate keeps the Accessibility permission across updates. Without it the signature is ad hoc.
+identity="HandleMouse Signing"
+if ! security find-identity -p codesigning | grep -F "\"$identity\"" > /dev/null; then
+  echo "No \"$identity\" certificate: signing ad hoc"
+  identity=-
+fi
+codesign --force --sign "$identity" "$app"
 ditto -c -k --keepParent "$app" dist/HandleMouse.zip
 echo "OK: $app"

@@ -1,4 +1,4 @@
-// Draws the app icon: a press in the middle, a swipe in each direction.
+// Draws the app icon: the outline of a mouse with its wheel.
 // Usage: swift scripts/make-icon.swift <folder.iconset>
 import CoreGraphics
 import Foundation
@@ -22,25 +22,19 @@ func draw(pixels: Int) -> CGImage {
     context.addPath(CGPath(roundedRect: tile, cornerWidth: 186, cornerHeight: 186, transform: nil))
     context.clip()
     let gradient = CGGradient(
-        colorsSpace: space, colors: [color(0.13, 0.55, 0.53), color(0.05, 0.27, 0.36)] as CFArray, locations: nil
+        colorsSpace: space, colors: [color(0.17, 0.19, 0.27), color(0.05, 0.06, 0.10)] as CFArray, locations: nil
     )!
     context.drawLinearGradient(gradient, start: CGPoint(x: 512, y: 924), end: CGPoint(x: 512, y: 100), options: [])
 
-    context.translateBy(x: 512, y: 512)
-    context.setFillColor(color(1, 0.78, 0.36))
-    context.fillEllipse(in: CGRect(x: -88, y: -88, width: 176, height: 176))
-
     context.setStrokeColor(color(1, 1, 1))
-    context.setLineWidth(64)
+    context.setLineWidth(44)
     context.setLineCap(.round)
-    context.setLineJoin(.round)
-    for _ in 0..<4 {
-        context.move(to: CGPoint(x: 200, y: 92))
-        context.addLine(to: CGPoint(x: 292, y: 0))
-        context.addLine(to: CGPoint(x: 200, y: -92))
-        context.strokePath()
-        context.rotate(by: .pi / 2)
-    }
+    let body = CGRect(x: 357, y: 262, width: 310, height: 500)
+    context.addPath(CGPath(roundedRect: body, cornerWidth: 155, cornerHeight: 155, transform: nil))
+    context.strokePath()
+    context.move(to: CGPoint(x: 512, y: 655))
+    context.addLine(to: CGPoint(x: 512, y: 575))
+    context.strokePath()
     return context.makeImage()!
 }
 
