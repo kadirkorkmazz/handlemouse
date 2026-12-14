@@ -1,6 +1,21 @@
+<div align="center">
+
+<img src="assets/icon.png" width="128" alt="HandleMouse simgesi">
+
 # HandleMouse
 
-[English](README.md)
+macOS için Logitech MX Master hareketleri, tuşları ve kaydırması. Universal Control ile geçtiğin Mac'te de çalışır.
+
+[![Son sürüm](https://img.shields.io/github/v/release/kadirkorkmazz/handlemouse?label=s%C3%BCr%C3%BCm)](https://github.com/kadirkorkmazz/handlemouse/releases/latest)
+[![Derleme](https://github.com/kadirkorkmazz/handlemouse/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/kadirkorkmazz/handlemouse/actions/workflows/build.yml)
+[![MIT lisansı](https://img.shields.io/badge/lisans-MIT-blue)](LICENSE)
+
+**[macOS için indir](https://github.com/kadirkorkmazz/handlemouse/releases/latest/download/HandleMouse.zip)**<br>
+macOS 13 ya da sonrası · Apple silicon ve Intel
+
+[English](README.md) | Türkçe
+
+</div>
 
 Logi Options+ ile kullanılan Logitech MX Master serisi fareler için küçük bir macOS menü çubuğu uygulaması. Farenin
 tuşlarını ve tekerleklerini, Universal Control ile geçtiğin Mac dahil iki Mac'inde de istediğin gibi çalıştırır.

@@ -1,6 +1,21 @@
+<div align="center">
+
+<img src="assets/icon.png" width="128" alt="HandleMouse icon">
+
 # HandleMouse
 
-[Türkçe](README.tr.md)
+Logitech MX Master gestures, buttons and scrolling on macOS that also work over Universal Control.
+
+[![Latest release](https://img.shields.io/github/v/release/kadirkorkmazz/handlemouse?label=release)](https://github.com/kadirkorkmazz/handlemouse/releases/latest)
+[![Build](https://github.com/kadirkorkmazz/handlemouse/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/kadirkorkmazz/handlemouse/actions/workflows/build.yml)
+[![MIT license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
+**[Download for macOS](https://github.com/kadirkorkmazz/handlemouse/releases/latest/download/HandleMouse.zip)**<br>
+macOS 13 or later · Apple silicon and Intel
+
+English | [Türkçe](README.tr.md)
+
+</div>
 
 A small macOS menu bar app for mice of the Logitech MX Master series used with Logi Options+. It makes their buttons
 and wheels work the way you want on both of your Macs, including the one you reach through Universal Control.
