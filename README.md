@@ -10,10 +10,11 @@ Logitech MX Master gestures, buttons and scrolling on macOS that also work over 
 [![Build](https://github.com/kadirkorkmazz/handlemouse/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/kadirkorkmazz/handlemouse/actions/workflows/build.yml)
 [![MIT license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-**[Download for macOS](https://github.com/kadirkorkmazz/handlemouse/releases/latest/download/HandleMouse.zip)**<br>
+[![Download for macOS](assets/download.svg)](https://github.com/kadirkorkmazz/handlemouse/releases/latest/download/HandleMouse.zip)
+
 macOS 13 or later · Apple silicon and Intel
 
-English | [Türkçe](README.tr.md)
+English | [Deutsch](README.de.md) | [Español](README.es.md) | [Français](README.fr.md) | [Türkçe](README.tr.md)
 
 </div>
 
@@ -36,7 +37,7 @@ input that arrives there. You choose the settings in HandleMouse; it does not re
   and volume keys, screenshot, or any keyboard shortcut you record.
 - **Scroll wheel:** direction, speed, smooth scrolling, and ratchet or free spin.
 - **Thumb wheel:** direction and speed.
-- In English and Turkish.
+- In English, French, German, Spanish and Turkish.
 
 Your trackpad and other mice are left alone.
 

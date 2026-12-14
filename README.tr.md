@@ -10,10 +10,11 @@ macOS için Logitech MX Master hareketleri, tuşları ve kaydırması. Universal
 [![Derleme](https://github.com/kadirkorkmazz/handlemouse/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/kadirkorkmazz/handlemouse/actions/workflows/build.yml)
 [![MIT lisansı](https://img.shields.io/badge/lisans-MIT-blue)](LICENSE)
 
-**[macOS için indir](https://github.com/kadirkorkmazz/handlemouse/releases/latest/download/HandleMouse.zip)**<br>
+[![macOS için indir](assets/download-tr.svg)](https://github.com/kadirkorkmazz/handlemouse/releases/latest/download/HandleMouse.zip)
+
 macOS 13 ya da sonrası · Apple silicon ve Intel
 
-[English](README.md) | Türkçe
+[English](README.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Français](README.fr.md) | Türkçe
 
 </div>
 
@@ -36,7 +37,7 @@ HandleMouse'ta yaparsın, Logi Options+'tan okunmaz.
   tık, medya ve ses tuşları, ekran görüntüsü ya da kaydettiğin herhangi bir klavye kısayolu.
 - **Tekerlek:** Yön, hız, yumuşak kaydırma, kademeli ya da serbest dönüş.
 - **Yan tekerlek:** Yön ve hız.
-- Türkçe ve İngilizce.
+- Türkçe, Almanca, Fransızca, İngilizce ve İspanyolca.
 
 Trackpad'ine ve diğer farelerine dokunmaz.
 
