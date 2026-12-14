@@ -16,7 +16,6 @@ final class SettingsStore: ObservableObject {
     private static let languageKey = "language"
     /// All that v1.0 saved.
     private static let reverseScrollKey = "reverseScroll"
-    static let keys = [key, languageKey, reverseScrollKey]
 
     @Published var settings: Settings {
         didSet {

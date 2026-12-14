@@ -100,9 +100,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 }
 
-// Before the delegate, which loads the settings. Until v1.1 the app had another bundle identifier.
-UserDefaults.standard.importOnce(SettingsStore.keys, fromDomain: "local.handlemouse")
-
 let app = NSApplication.shared
 let delegate = AppDelegate()
 app.delegate = delegate
