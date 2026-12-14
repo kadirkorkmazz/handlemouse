@@ -22,15 +22,14 @@ Mac'ten seçilebilir.
 
 1. [Releases](https://github.com/kadirkorkmazz/handlemouse/releases) sayfasından `HandleMouse.zip` dosyasını indir,
    aç ve HandleMouse'u Uygulamalar klasörüne taşı.
-2. Uygulamayı aç. Apple tarafından onaylanmadığı (notarize edilmediği) için macOS engeller. Uyarıyı kapat.
-3. **Sistem Ayarları > Gizlilik ve Güvenlik** bölümünde aşağı in, **Yine de Aç**'a tıkla ve onayla. Düğme, uygulamayı
-   açmayı denedikten sonra yaklaşık bir saat görünür. Bunu yalnızca uygulamanın kaynağına güveniyorsan yap.
-4. **Gizlilik ve Güvenlik > Erişilebilirlik** bölümünde HandleMouse'a izin ver.
-5. Logi Options+ başparmak tuşunu kendine aldığı için onu kaldır ya da Terminal'de durdur (Mac yeniden başlayınca
+2. Uygulamayı aç. macOS internetten indirildiğini söyleyip sorarsa **Aç** de.
+3. **Sistem Ayarları > Gizlilik ve Güvenlik > Erişilebilirlik** bölümünde HandleMouse'a izin ver.
+4. Logi Options+ başparmak tuşunu kendine aldığı için onu kaldır ya da Terminal'de durdur (Mac yeniden başlayınca
    geri gelir): `launchctl bootout gui/$(id -u)/com.logi.cp-dev-mgr`
 
-Güncellemede ayarların ve Erişilebilirlik iznin korunur. Tuşlar çalışmazsa HandleMouse'u Erişilebilirlik listesinden
-**−** ile silip izni yeniden ver.
+Güncellemede ayarların ve Erişilebilirlik iznin korunur. Yalnızca 1.1.1 ya da daha eski bir sürümden
+geçerken izin yeniden gerekir, çünkü uygulamanın imzası değişti. Tuşlar çalışmazsa HandleMouse'u Erişilebilirlik
+listesinden **−** ile silip izni yeniden ver.
 
 ## Bilmen gerekenler
 

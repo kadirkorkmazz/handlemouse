@@ -1,5 +1,7 @@
 #!/bin/bash
 # Builds dist/HandleMouse.app (Apple silicon + Intel) and a zip of it.
+# With --release, Apple also notarizes the app. This needs a Developer ID certificate and a login saved once with
+# "xcrun notarytool store-credentials notary".
 set -euo pipefail
 cd "$(dirname "$0")"
 export DEVELOPER_DIR="${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Developer}"
@@ -28,18 +30,27 @@ cat > "$app/Contents/Info.plist" <<'P'
   <key>CFBundleExecutable</key><string>HandleMouse</string>
   <key>CFBundleIconFile</key><string>AppIcon</string>
   <key>CFBundlePackageType</key><string>APPL</string>
-  <key>CFBundleShortVersionString</key><string>1.1.1</string>
-  <key>CFBundleVersion</key><string>4</string>
+  <key>CFBundleShortVersionString</key><string>1.1.2</string>
+  <key>CFBundleVersion</key><string>5</string>
   <key>LSMinimumSystemVersion</key><string>13.0</string>
   <key>LSUIElement</key><true/>
 </dict></plist>
 P
-# A fixed certificate keeps the Accessibility permission across updates. Without it the signature is ad hoc.
-identity="HandleMouse Signing"
-if ! security find-identity -p codesigning | grep -F "\"$identity\"" > /dev/null; then
+# The same certificate keeps the Accessibility permission across updates. An ad hoc signature does not.
+identity="Developer ID Application"
+if security find-identity -v -p codesigning | grep -F "\"$identity: " > /dev/null; then
+  codesign --force --options runtime --timestamp --sign "$identity" "$app"
+elif [ "${1:-}" = --release ]; then
+  echo "No valid \"$identity\" certificate" >&2
+  exit 1
+else
   echo "No \"$identity\" certificate: signing ad hoc"
-  identity=-
+  codesign --force --sign - "$app"
 fi
-codesign --force --sign "$identity" "$app"
 ditto -c -k --keepParent "$app" dist/HandleMouse.zip
+if [ "${1:-}" = --release ]; then
+  xcrun notarytool submit dist/HandleMouse.zip --keychain-profile notary --wait
+  xcrun stapler staple "$app" # fails if Apple did not accept the app
+  ditto -c -k --keepParent "$app" dist/HandleMouse.zip
+fi
 echo "OK: $app"

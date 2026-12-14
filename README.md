@@ -38,14 +38,9 @@ If you use two Macs with Universal Control, do this on both. The settings are se
 
 1. Download `HandleMouse.zip` from [Releases](https://github.com/kadirkorkmazz/handlemouse/releases), open it, and
    move HandleMouse to the Applications folder.
-2. Open HandleMouse. macOS will block it, because the app is not notarized: Apple has not checked it. Close the
-   message.
-3. Open **System Settings > Privacy & Security**, scroll down to **Security**, and click **Open Anyway**. The button
-   is there for about an hour after you tried to open the app. Confirm, and enter your password if asked. This is
-   needed once for each version. Do it only if you trust where the app came from;
-   [Apple explains the risk](https://support.apple.com/102445).
-4. Allow HandleMouse in **System Settings > Privacy & Security > Accessibility**. It starts working by itself.
-5. Turn off Logi Options+, as described below.
+2. Open HandleMouse. macOS asks whether to open an app downloaded from the internet; click **Open**.
+3. Allow HandleMouse in **System Settings > Privacy & Security > Accessibility**. It starts working by itself.
+4. Turn off Logi Options+, as described below.
 
 HandleMouse has no Dock icon. Click its mouse icon in the menu bar for **Settings** and **Open at login**.
 
@@ -75,11 +70,11 @@ that the mouse connected.
 
 ## Update
 
-Quit HandleMouse, replace the app in the Applications folder, and open it as you did the first time.
+Quit HandleMouse, replace the app in the Applications folder, and open it.
 
-Your settings and the Accessibility permission are kept. If the buttons stop working after an update, remove
-HandleMouse from the Accessibility list with the **−** button even if it looks turned on, then open the app again and
-allow it.
+Your settings and the Accessibility permission are kept. Only the update from 1.1.1 or earlier needs the permission
+again, because the app's signature changed. If the buttons stop working after an update, remove HandleMouse from the
+Accessibility list with the **−** button even if it looks turned on, then open the app again and allow it.
 
 ## Uninstall
 
@@ -106,8 +101,8 @@ swift test
 If `swift test` cannot find XCTest, put `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer` in front of it.
 
 `build.sh` creates `dist/HandleMouse.app` and `dist/HandleMouse.zip`. It does not install anything.
-Your own build is not signed with the certificate of the released app, so macOS asks for the Accessibility permission
-again after each build.
+Without a Developer ID certificate your build is signed ad hoc, and macOS asks for the Accessibility permission again
+after each build.
 
 ## License
 
