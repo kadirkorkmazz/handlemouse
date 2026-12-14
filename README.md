@@ -30,11 +30,7 @@ Your trackpad and other mice are left alone.
 - macOS 13 or later, on Apple silicon or Intel
 - A Logitech MX Master series mouse connected over Bluetooth. USB receivers are not supported.
 
-HandleMouse was developed with the MX Master 3.
-
 ## Install
-
-If you use two Macs with Universal Control, do this on both. The settings are separate on each Mac.
 
 1. Download `HandleMouse.zip` from [Releases](https://github.com/kadirkorkmazz/handlemouse/releases), open it, and
    move HandleMouse to the Applications folder.
@@ -72,10 +68,6 @@ that the mouse connected.
 
 Quit HandleMouse, replace the app in the Applications folder, and open it.
 
-Your settings and the Accessibility permission are kept. Only the update from 1.1.1 or earlier needs the permission
-again, because the app's signature changed. If the buttons stop working after an update, remove HandleMouse from the
-Accessibility list with the **−** button even if it looks turned on, then open the app again and allow it.
-
 ## Uninstall
 
 1. Turn off **Open at login** in the HandleMouse menu, then quit the app.
@@ -85,9 +77,7 @@ Accessibility list with the **−** button even if it looks turned on, then open
 
 ## Limitations
 
-- Ratchet or free spin can be chosen only for the MX Master 3, and only from the Mac the mouse is connected to. It then
-  applies on both.
-- It does not replace the rest of Logi Options+, such as pointer speed (DPI), battery level or firmware updates.
+HandleMouse does not replace the rest of Logi Options+, such as pointer speed (DPI), battery level or firmware updates.
 
 ## Build from source
 
